@@ -44,7 +44,18 @@ normalized. Cache limits apply separately from result/conversion storage.
 HDF5 channel properties and index sidecars. It publishes immutable chunks;
 `ring_files` limits finalized chunks. Readers detect the container automatically.
 The raw extension is not supported by the upstream Python DigitalRF reader.
-Ordinary HDF5 writing, Digital Metadata and remote transports are not implemented.
+
+`Writer::<T>::create(channel, WriterOptions)` writes ordinary Digital RF 2.6 HDF5
+(`rf_data` compound `r`/`i` for complex types, `rf_data_index`, upstream property
+attributes). `write(start, samples)` takes absolute indices; a jump records an
+explicit gap, and backward or overlapping writes fail. Files are published by
+rename at cadence rollover, `flush` or `close`; a dropped writer publishes nothing
+and published files are never overwritten. Independent writers may share one
+channel when they write disjoint files. `MetadataWriter` writes Digital Metadata
+records with fixed field names and numeric scalars, one-dimensional numeric
+arrays or text. Both are read exactly by upstream `digital_rf` 2.6.14
+(`tests/check_writer.py`; run with `RDIGITAL_RF_PYTHON=<python> cargo test`).
+A native Digital Metadata reader and remote transports are not implemented.
 
 ## Benchmarks
 

@@ -119,6 +119,7 @@ pub trait Sample: sealed::Sample + Copy + std::fmt::Debug + 'static {
     const COMPLEX: bool;
     fn pair(r: Self::Component, i: Self::Component) -> Self;
     fn memory(v: Self::Memory) -> Self;
+    fn into_memory(self) -> Self::Memory;
     fn same(self, other: Self) -> bool;
     #[inline]
     fn zero() -> Self {
@@ -142,6 +143,10 @@ impl<T: Scalar> Sample for T {
         v
     }
     #[inline]
+    fn into_memory(self) -> T {
+        self
+    }
+    #[inline]
     fn same(self, o: Self) -> bool {
         Scalar::scalar_same(self, o)
     }
@@ -158,6 +163,10 @@ impl<T: Scalar> Sample for Iq<T> {
     #[inline]
     fn memory(v: Self) -> Self {
         v
+    }
+    #[inline]
+    fn into_memory(self) -> Self {
+        self
     }
     #[inline]
     fn same(self, o: Self) -> bool {
@@ -178,6 +187,13 @@ macro_rules! complex {
             #[inline]
             fn memory(v: Iq<$c>) -> Self {
                 Self::new(v.r, v.i)
+            }
+            #[inline]
+            fn into_memory(self) -> Iq<$c> {
+                Iq {
+                    r: self.re,
+                    i: self.im,
+                }
             }
             #[inline]
             fn same(self, o: Self) -> bool {

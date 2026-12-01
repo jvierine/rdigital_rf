@@ -5,7 +5,9 @@
 #![doc = include_str!("../README.md")]
 pub mod raw;
 mod typed;
+pub mod writer;
 pub use typed::{Iq, Sample, Scalar, TypedVector};
+pub use writer::{MetadataOptions, MetadataWriter, Value, Writer, WriterOptions};
 /// Complex64: two float32 components.
 pub type C64 = num_complex::Complex32;
 /// Complex128: two float64 components.

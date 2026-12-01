@@ -347,6 +347,7 @@ dependencies = [
  "chrono",
  "hdf5-metno",
  "libc",
+ "ndarray",
  "num-complex",
  "tempfile",
 ]
